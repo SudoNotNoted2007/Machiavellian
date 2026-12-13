@@ -11,7 +11,7 @@ func last_stand():
 	if lststnd == false:
 		lststnd = true
 		Globals.level_danger = 11
-		var final = 4
+		var final = randf_range(3,4)
 		while final > 0:
 			var orb = load("res://orbital_strike_spawner.tscn").instantiate()
 			get_parent().add_child(orb)
