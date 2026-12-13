@@ -8,7 +8,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	if get_tree().get_nodes_in_group("enemy").size() < 160:
+	if get_tree().get_nodes_in_group("enemy").size() < 130:
 		var en = load("res://enemy.tscn").instantiate()
 		add_child(en)
 		en.add_to_group("enemy")
