@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cyag0afcxrvgd"]
+
+[ext_resource type="Script" uid="uid://ctt416sjax0rb" path="res://loss.gd" id="1_b4n1q"]
+[ext_resource type="FontFile" uid="uid://br6t5o3w5ya5d" path="res://assets/fonts/TrueType (.ttf)/DeltaBlock-Regular.ttf" id="2_lni3f"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3xoar"]
+font = ExtResource("2_lni3f")
+font_size = 32
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=407929393]
+script = ExtResource("1_b4n1q")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1052585439]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=2052277780]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.5
+offset_top = -11.5
+offset_right = 75.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU WERE CAUGHT
+
+Oh well, you caused enough chaos
+for today.
+
+Punch to continue"
+label_settings = SubResource("LabelSettings_3xoar")
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=648746590]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

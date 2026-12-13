@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://xcbscne2jfhn"]
+
+[ext_resource type="Texture2D" uid="uid://doyey0b7ibre0" path="res://warning.png" id="1_efnll"]
+[ext_resource type="Script" uid="uid://do7gb8ogi7vq0" path="res://orbital_strike_spawner.gd" id="2_6fjco"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ye2uk"]
+atlas = ExtResource("1_efnll")
+region = Rect2(0, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x71ul"]
+atlas = ExtResource("1_efnll")
+region = Rect2(16, 0, 16, 0)
+
+[node name="orbital_strike_spawner" type="Sprite2D" unique_id=1470387349]
+modulate = Color(1, 1, 0, 1)
+scale = Vector2(16, 16)
+texture = SubResource("AtlasTexture_ye2uk")
+script = ExtResource("2_6fjco")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1198640371]
+texture = SubResource("AtlasTexture_x71ul")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=589319361]
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_x71ul")

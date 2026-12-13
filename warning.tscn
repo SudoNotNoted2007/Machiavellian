@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://biaw11pjcl06o"]
+
+[ext_resource type="Script" uid="uid://c23hat4652h8q" path="res://warning.gd" id="1_jupec"]
+[ext_resource type="Texture2D" uid="uid://c6o1vqova2qva" path="res://godot-engine-ohms.png" id="3_8hufe"]
+[ext_resource type="Material" uid="uid://moc27i768s7d" path="res://slashtrans.tres" id="4_q1tw2"]
+[ext_resource type="Script" uid="uid://omu0a4x6nr26" path="res://transitioner.gd" id="5_q1tw2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0b8um"]
+atlas = ExtResource("3_8hufe")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q1tw2"]
+atlas = ExtResource("3_8hufe")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7tv0n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0b8um")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q1tw2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7tv0n"]
+font_size = 32
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_on77q"]
+atlas = ExtResource("3_8hufe")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="LabelSettings" id="LabelSettings_on77q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xn3t"]
+atlas = ExtResource("3_8hufe")
+region = Rect2(128, 0, 128, 128)
+
+[node name="warning" type="CanvasLayer" unique_id=1124963545]
+script = ExtResource("1_jupec")
+
+[node name="Control" type="Control" parent="." unique_id=1812744799]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Control" unique_id=931891097]
+visible = false
+z_index = 1
+position = Vector2(567, 306)
+sprite_frames = SubResource("SpriteFrames_7tv0n")
+autoplay = "default"
+frame_progress = 0.18474218
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=227691411]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="Control" unique_id=452878376]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -384.0
+offset_top = -138.5
+offset_right = 384.0
+offset_bottom = 138.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+text = "This is OHMPERIUM! This game is in heavy development, meaning there might be some broken/unfinished things.
+
+Select Ohms on your team, and battle the other team! Pick up weapons with E, and attack when you're weapon is visible!
+
+This software is the sole copyright of ThatOneBilly, and may not be resold, have code or assets stolen, or be used to train any AI model.
+
+This is a free-to-play preview, but the full game will be paid. You can view OHMPERIUM news at
+
+thatonebilly.itch.io/ohmperium"
+label_settings = SubResource("LabelSettings_7tv0n")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ColorRect2" type="ColorRect" parent="Control" unique_id=178033429]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Timer" type="Timer" parent="Control" unique_id=204419841]
+one_shot = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Control" unique_id=1885847263]
+volume_db = -15.0
+pitch_scale = 0.9
+max_distance = 900000.0
+attenuation = 0.0
+panning_strength = 0.0
+
+[node name="final_timer" type="Timer" parent="Control" unique_id=1087868903]
+one_shot = true
+
+[node name="ColorRect3" type="ColorRect" parent="Control" unique_id=1693677253]
+z_index = 10
+z_as_relative = false
+material = ExtResource("4_q1tw2")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_q1tw2")
+
+[node name="godot" type="VBoxContainer" parent="Control" unique_id=1028975222]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.1, 0.1)
+
+[node name="godot" type="TextureRect" parent="Control/godot" unique_id=1812204804]
+z_index = 1
+layout_mode = 2
+offset_transform_enabled = true
+texture = SubResource("AtlasTexture_on77q")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Control/godot" unique_id=823457069]
+layout_mode = 2
+text = "open source game engine
+godotengine.org/license"
+label_settings = SubResource("LabelSettings_on77q")
+
+[node name="s" type="TextureRect" parent="." unique_id=1421081221]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+texture = SubResource("AtlasTexture_3xn3t")
+
+[connection signal="timeout" from="Control/Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Control/final_timer" to="." method="_on_final_timer_timeout"]

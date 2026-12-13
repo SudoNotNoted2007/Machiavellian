@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://68y18rycg5rf"]
+
+[ext_resource type="Script" uid="uid://dhf033gqlp74p" path="res://music.gd" id="1_3h6ak"]
+
+[node name="Music" type="AudioStreamPlayer2D" unique_id=1267634680]
+script = ExtResource("1_3h6ak")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

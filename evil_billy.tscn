@@ -1,0 +1,235 @@
+[gd_scene format=3 uid="uid://dcmcajrl6gy3l"]
+
+[ext_resource type="Script" uid="uid://bqo750h7g6kwj" path="res://evil_billy.gd" id="1_q53lu"]
+[ext_resource type="Texture2D" uid="uid://b3t4fb45jjkep" path="res://evilbilly-jam.png" id="2_71ec6"]
+[ext_resource type="Script" uid="uid://c8eks5kl0am4" path="res://cam.gd" id="3_7g7s4"]
+[ext_resource type="Texture2D" uid="uid://cwj7d7donihca" path="res://icon.svg" id="4_71ec6"]
+[ext_resource type="Shader" uid="uid://f0riha1yjmgr" path="res://jpeg.gdshader" id="5_numl3"]
+[ext_resource type="PackedScene" uid="uid://yq7nfrjsbqkd" path="res://ui.tscn" id="6_7kmwn"]
+[ext_resource type="PackedScene" uid="uid://68y18rycg5rf" path="res://music.tscn" id="7_7jpi6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7kmwn"]
+atlas = ExtResource("2_71ec6")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_numl3"]
+atlas = ExtResource("2_71ec6")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jpi6"]
+atlas = ExtResource("2_71ec6")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_052dd"]
+atlas = ExtResource("2_71ec6")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekgh0"]
+atlas = ExtResource("2_71ec6")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h12v3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7kmwn")
+}],
+"loop": 0,
+"name": &"blastoff",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_numl3")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jpi6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_052dd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekgh0")
+}],
+"loop": 1,
+"name": &"spin",
+"speed": 24.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7tv0n"]
+size = Vector2(20, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dbpxc"]
+atlas = ExtResource("2_71ec6")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6duux"]
+atlas = ExtResource("2_71ec6")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_141hu"]
+atlas = ExtResource("2_71ec6")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wj8h3"]
+atlas = ExtResource("2_71ec6")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7tv0n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dbpxc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6duux")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_141hu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wj8h3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_on77q"]
+size = Vector2(128, 128)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_71ec6"]
+shader = ExtResource("5_numl3")
+shader_parameter/block_size = 2.0
+shader_parameter/color_levels = 16
+
+[node name="evil-billy" type="Node2D" unique_id=1133585600]
+
+[node name="evilbilly" type="CharacterBody2D" parent="." unique_id=405211281]
+z_index = 5
+script = ExtResource("1_q53lu")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="evilbilly" unique_id=1047782106]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_h12v3")
+animation = &"spin"
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="evilbilly" unique_id=1220310840]
+visible = false
+shape = SubResource("RectangleShape2D_7tv0n")
+
+[node name="RayCast2D" type="RayCast2D" parent="evilbilly" unique_id=1162784326]
+z_index = 1
+target_position = Vector2(0, 110)
+
+[node name="charge_timer" type="Timer" parent="evilbilly" unique_id=789373658]
+
+[node name="fire" type="AnimatedSprite2D" parent="evilbilly" unique_id=751214381]
+modulate = Color(0, 1, 1, 0.53333336)
+z_index = -1
+position = Vector2(0, -18)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_7tv0n")
+autoplay = "default"
+
+[node name="roll_condish" type="RayCast2D" parent="evilbilly" unique_id=2038101546]
+target_position = Vector2(0, 300)
+
+[node name="cam" type="Camera2D" parent="." unique_id=995314252]
+zoom = Vector2(0.1, 0.1)
+script = ExtResource("3_7g7s4")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="cam" unique_id=1512415637]
+layer = 5
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="cam/CanvasLayer" unique_id=2004314218]
+custom_minimum_size = Vector2(500, 500)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -500.0
+offset_right = 500.0
+grow_vertical = 0
+joystick_mode = 1
+action_left = &"left"
+action_right = &"right"
+action_up = &"up"
+action_down = &"down"
+
+[node name="v" type="VBoxContainer" parent="cam/CanvasLayer" unique_id=1841392240]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(0, 386)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -135.0
+offset_top = -135.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="jump" type="ColorRect" parent="cam/CanvasLayer/v" unique_id=441706002]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="h" type="HBoxContainer" parent="cam/CanvasLayer/v" unique_id=598946305]
+layout_mode = 2
+
+[node name="shift" type="ColorRect" parent="cam/CanvasLayer/v/h" unique_id=878322577]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 135)
+layout_mode = 2
+
+[node name="punch2" type="ColorRect" parent="cam/CanvasLayer/v/h" unique_id=739193781]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 135)
+layout_mode = 2
+
+[node name="j" type="TouchScreenButton" parent="cam/CanvasLayer" unique_id=299452931]
+unique_name_in_owner = true
+texture_normal = ExtResource("4_71ec6")
+shape = SubResource("RectangleShape2D_on77q")
+action = "ui_accept"
+visibility_mode = 1
+
+[node name="s" type="TouchScreenButton" parent="cam/CanvasLayer" unique_id=1659981015]
+unique_name_in_owner = true
+texture_normal = ExtResource("4_71ec6")
+shape = SubResource("RectangleShape2D_on77q")
+action = "shift"
+visibility_mode = 1
+
+[node name="p" type="TouchScreenButton" parent="cam/CanvasLayer" unique_id=880864568]
+unique_name_in_owner = true
+texture_normal = ExtResource("4_71ec6")
+shape = SubResource("RectangleShape2D_on77q")
+action = "e"
+visibility_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="cam/CanvasLayer" unique_id=219106789]
+material = SubResource("ShaderMaterial_71ec6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ui" parent="cam" unique_id=2048157070 instance=ExtResource("6_7kmwn")]
+
+[node name="Music" parent="cam" unique_id=1267634680 instance=ExtResource("7_7jpi6")]
+volume_db = -7.0
+attenuation = 0.0
+panning_strength = 0.0
+
+[connection signal="timeout" from="evilbilly/charge_timer" to="evilbilly" method="_on_charge_timer_timeout"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ba812frjqcek5"
+path="res://.godot/imported/Froggy Dreams Never Die.mp3-5e1a4d0179a8435bb825884d19682e2e.mp3str"
+
+[deps]
+
+source_file="res://assets/Froggy Dreams Never Die.mp3"
+dest_files=["res://.godot/imported/Froggy Dreams Never Die.mp3-5e1a4d0179a8435bb825884d19682e2e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bjxhhnl31u3eu"]
+
+[ext_resource type="Script" uid="uid://6ge5bhot04j7" path="res://title.gd" id="1_kpexm"]
+[ext_resource type="Texture2D" uid="uid://85sqrymnlocd" path="res://evibillyjam-floor4.png" id="1_y7k74"]
+[ext_resource type="FontFile" uid="uid://dcj7inixpa7pj" path="res://assets/fonts/OpenType (.otf)/DeltaBlock-Regular.otf" id="2_oyqm6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_oyqm6"]
+font = ExtResource("2_oyqm6")
+font_size = 64
+font_color = Color(0, 0, 0, 1)
+outline_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_kpexm"]
+font = ExtResource("2_oyqm6")
+font_size = 32
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[node name="title" type="CanvasLayer" unique_id=1262159060]
+script = ExtResource("1_kpexm")
+
+[node name="Label3" type="Label" parent="." unique_id=1721085205]
+z_index = 5
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -235.0
+offset_top = -70.0
+offset_right = 235.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -50)
+text = "PUNCH TO START"
+label_settings = SubResource("LabelSettings_oyqm6")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=609453385]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_y7k74")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="." unique_id=870188228]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -222.5
+offset_right = 222.5
+offset_bottom = 70.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 50)
+text = "MACHIAVELLIAN"
+label_settings = SubResource("LabelSettings_oyqm6")
+
+[node name="Label2" type="Label" parent="." unique_id=1326449869]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -35.0
+offset_right = 470.0
+offset_bottom = 35.0
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(50, 0)
+text = "Hold S in the air start spinning
+
+Press SHIFT to charge, making you
+immune to some things. HOLD/SPAM CHARGING TO PREP A DASH.
+
+Press E to PUNCH, expending charge.
+
+Stay alive as long as possible before
+you get kicked out of the dream."
+label_settings = SubResource("LabelSettings_kpexm")

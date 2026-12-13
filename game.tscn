@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bw4t014jbtyc7"]
+
+[ext_resource type="Script" uid="uid://b83m4i0me5ma2" path="res://game.gd" id="1_j5wjh"]
+[ext_resource type="Texture2D" uid="uid://cef5w24dr21a0" path="res://evilbillyjam-grayscale1.png" id="2_7jktm"]
+[ext_resource type="PackedScene" uid="uid://dcmcajrl6gy3l" path="res://evil_billy.tscn" id="3_7jktm"]
+[ext_resource type="Texture2D" uid="uid://547iqs4osxmd" path="res://evilbillyjam-grayscale4.png" id="3_ryrav"]
+[ext_resource type="PackedScene" uid="uid://bisygvlvm5lvn" path="res://enemy_handler.tscn" id="4_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://bmsj1wbobuu6c" path="res://timer.tscn" id="7_eow3j"]
+[ext_resource type="Script" uid="uid://y4vh7fr4440x" path="res://explode.gd" id="9_vef74"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ryrav"]
+
+[node name="game" type="Node2D" unique_id=1642000343]
+y_sort_enabled = true
+script = ExtResource("1_j5wjh")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1453371404]
+position = Vector2(6, 151)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1580700308]
+shape = SubResource("WorldBoundaryShape2D_ryrav")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=934076826]
+modulate = Color(0.43137255, 0.21176471, 1, 0.92156863)
+scroll_scale = Vector2(0.4, 0.8)
+repeat_size = Vector2(3840, 0)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=817920204]
+z_index = -5
+scale = Vector2(2, 2)
+texture = ExtResource("2_7jktm")
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=2091730753]
+modulate = Color(0.43137255, 0.21176471, 1, 0.92156863)
+z_index = -50
+scroll_scale = Vector2(0.1, 0.9)
+scroll_offset = Vector2(0, 540)
+repeat_size = Vector2(3840, 540)
+repeat_times = 8
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=1812040769]
+z_index = -5
+scale = Vector2(2, 2)
+texture = ExtResource("3_ryrav")
+
+[node name="evil-billy" parent="." unique_id=1133585600 instance=ExtResource("3_7jktm")]
+
+[node name="enemy_handler" parent="." unique_id=637294097 instance=ExtResource("4_fc0e3")]
+
+[node name="timer" parent="." unique_id=855503919 instance=ExtResource("7_eow3j")]
+
+[node name="explode" type="AudioStreamPlayer2D" parent="." unique_id=509586486]
+volume_db = -7.0
+max_polyphony = 128
+script = ExtResource("9_vef74")

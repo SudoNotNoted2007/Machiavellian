@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bpaxc7poncvii"]
+
+[ext_resource type="Script" uid="uid://cptugi8iheeja" path="res://orbital_strike_handler.gd" id="1_te7r8"]
+
+[node name="OrbitalStrikeHandler" type="Node2D" unique_id=102641514]
+script = ExtResource("1_te7r8")
+
+[node name="Timer" type="Timer" parent="." unique_id=2048970849]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

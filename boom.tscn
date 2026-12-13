@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://c2sb3ygu38jqa"]
+
+[ext_resource type="Texture2D" uid="uid://y1lapl2ym10s" path="res://assets/1.png" id="1_k4bp4"]
+[ext_resource type="Texture2D" uid="uid://b2ckr6j4p62pt" path="res://assets/2.png" id="2_ayxr6"]
+[ext_resource type="Texture2D" uid="uid://dttv8q7ye8f75" path="res://assets/3.png" id="3_t2g2w"]
+[ext_resource type="Texture2D" uid="uid://cmq3rpsxhfgvq" path="res://assets/4.png" id="4_wk8bw"]
+[ext_resource type="Texture2D" uid="uid://cauo8rpauad7u" path="res://assets/5.png" id="5_7kn7d"]
+[ext_resource type="Texture2D" uid="uid://cdg7nkkwxaj84" path="res://assets/6.png" id="6_xxorw"]
+[ext_resource type="Texture2D" uid="uid://b5lwi0e32k6jc" path="res://assets/7.png" id="7_4sg8m"]
+[ext_resource type="Texture2D" uid="uid://cntu6ycreau1l" path="res://assets/8.png" id="8_itrlm"]
+[ext_resource type="Texture2D" uid="uid://co3c58d70jolj" path="res://assets/9.png" id="9_r4cbk"]
+[ext_resource type="Texture2D" uid="uid://6csuxuf8sd82" path="res://assets/10.png" id="10_1t3i4"]
+[ext_resource type="Texture2D" uid="uid://bdf7vhx6ul8kp" path="res://assets/11.png" id="11_xiiij"]
+[ext_resource type="Texture2D" uid="uid://dh2hmqb30a4wo" path="res://assets/12.png" id="12_6dj1x"]
+[ext_resource type="Texture2D" uid="uid://dj32y73lw4e32" path="res://assets/13.png" id="13_s3ydu"]
+[ext_resource type="Texture2D" uid="uid://7xu40p21226g" path="res://assets/14.png" id="14_l7bhv"]
+[ext_resource type="Texture2D" uid="uid://c3t7evcs4ooha" path="res://assets/15.png" id="15_fngah"]
+[ext_resource type="Texture2D" uid="uid://7i4tptpr66hd" path="res://assets/16.png" id="16_eq0km"]
+[ext_resource type="Texture2D" uid="uid://bejdn5p6jqeh8" path="res://assets/17.png" id="17_d7be8"]
+[ext_resource type="Script" uid="uid://mk60eje8r63e" path="res://boom.gd" id="18_17h6a"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sr7xy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_k4bp4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ayxr6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_t2g2w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_wk8bw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7kn7d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_xxorw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_4sg8m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_itrlm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_r4cbk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_1t3i4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_xiiij")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_6dj1x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_s3ydu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_l7bhv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_fngah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_eq0km")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_d7be8")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 24.0
+}]
+
+[node name="boom" type="AnimatedSprite2D" unique_id=1830707516 groups=["explosion"]]
+self_modulate = Color(0.6706895, 0.6706895, 0.6706895, 0.64705884)
+sprite_frames = SubResource("SpriteFrames_sr7xy")
+autoplay = "default"
+frame = 16
+frame_progress = 1.0
+script = ExtResource("18_17h6a")
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b7a0vx486m07c"]
+
+[ext_resource type="Script" uid="uid://bigypnx8m34pf" path="res://missile.gd" id="1_0uoyr"]
+[ext_resource type="Texture2D" uid="uid://doyey0b7ibre0" path="res://warning.png" id="2_0uoyr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqpym"]
+atlas = ExtResource("2_0uoyr")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bqn2q"]
+size = Vector2(100, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0uoyr"]
+size = Vector2(500, 500)
+
+[node name="missile" type="CharacterBody2D" unique_id=530343235]
+modulate = Color(1, 1, 0, 1)
+motion_mode = 1
+script = ExtResource("1_0uoyr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1208906410]
+scale = Vector2(12, 12)
+texture = SubResource("AtlasTexture_nqpym")
+
+[node name="missile" type="Area2D" parent="." unique_id=795532513]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="missile" unique_id=613242310]
+shape = SubResource("RectangleShape2D_bqn2q")
+
+[node name="Timer" type="Timer" parent="." unique_id=1356893727]
+wait_time = 0.1
+one_shot = true
+
+[node name="ouch" type="Area2D" parent="." unique_id=938049144]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ouch" unique_id=1461599989]
+shape = SubResource("RectangleShape2D_0uoyr")
+disabled = true
+
+[connection signal="body_entered" from="missile" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="ouch" to="." method="_on_ouch_area_entered"]
+[connection signal="body_entered" from="ouch" to="." method="_on_ouch_body_entered"]

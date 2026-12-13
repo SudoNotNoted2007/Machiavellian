@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bmsj1wbobuu6c"]
+
+[ext_resource type="FontFile" uid="uid://chntqqpt6dqru" path="res://assets/fonts/TrueType (.ttf)/DeltaBlock-Italic.ttf" id="1_qdhxh"]
+[ext_resource type="Script" uid="uid://dy3q4xoppxu53" path="res://timer.gd" id="1_ye2uk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nws1w"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.35686275, 0, 0.13333334, 0.6862745)
+border_width_left = 2
+border_width_top = 5
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color(0.89228934, 0, 0.46554732, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 2
+shadow_color = Color(0.12660569, 9.8481534e-05, 0.18796021, 0.6)
+shadow_size = 16
+shadow_offset = Vector2(0, 5)
+anti_aliasing_size = 10.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_nws1w"]
+font = ExtResource("1_qdhxh")
+font_size = 128
+outline_size = 32
+outline_color = Color(0.49411765, 0, 1, 1)
+shadow_size = 16
+shadow_color = Color(0, 0, 0, 0.53333336)
+shadow_offset = Vector2(-10, 10)
+
+[node name="timer" type="CanvasLayer" unique_id=855503919]
+script = ExtResource("1_ye2uk")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2037152948]
+custom_minimum_size = Vector2(800, 150)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.8, 0.8)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nws1w")
+
+[node name="Label" type="Label" parent="PanelContainer" unique_id=867810879]
+layout_mode = 2
+text = "10:26"
+label_settings = SubResource("LabelSettings_nws1w")
+horizontal_alignment = 1
+vertical_alignment = 1
+maximum_font_size = 80
+
+[node name="Timer" type="Timer" parent="." unique_id=764900395]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

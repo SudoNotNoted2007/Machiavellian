@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bdjnlk3bn3lon"]
+
+[ext_resource type="Texture2D" uid="uid://d33jda4q8pt5l" path="res://assets/Deer-Prew.png" id="1_uavrq"]
+[ext_resource type="Script" uid="uid://db7woj136tlod" path="res://deer.gd" id="2_akdi8"]
+[ext_resource type="PackedScene" uid="uid://xcbscne2jfhn" path="res://orbital_strike_spawner.tscn" id="3_j3lnk"]
+[ext_resource type="Script" uid="uid://dx5b14pm4moo0" path="res://spinning.gd" id="4_e7w85"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j3lnk"]
+size = Vector2(300, 300)
+
+[node name="deer" type="Sprite2D" unique_id=1652852640]
+scale = Vector2(2, 2)
+texture = ExtResource("1_uavrq")
+script = ExtResource("2_akdi8")
+
+[node name="deer" type="Area2D" parent="." unique_id=199871226]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="deer" unique_id=939606678]
+shape = SubResource("RectangleShape2D_j3lnk")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1878079324]
+volume_db = -16.0
+max_distance = 90000.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1262671443]
+wait_time = 7.0
+one_shot = true
+autostart = true
+
+[node name="orbital_strike_spawner" parent="." unique_id=1470387349 instance=ExtResource("3_j3lnk")]
+modulate = Color(1, 0, 0, 0.6039216)
+scale = Vector2(16, 8)
+script = ExtResource("4_e7w85")
+
+[connection signal="area_entered" from="deer" to="." method="_on_deer_area_entered"]
+[connection signal="body_entered" from="deer" to="." method="_on_deer_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+
+[editable path="orbital_strike_spawner"]
